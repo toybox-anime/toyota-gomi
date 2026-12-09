@@ -22,7 +22,7 @@ if (-not $m) { throw "ログイン情報が見つかりません。npx wrangler 
 $tok = $m.Matches[0].Groups[1].Value
 
 Write-Host "[2/4] ボット判定（Turnstile）のウィジェットを作成しています..."
-$body = @{ name = "gomi-reuse"; domains = @("toybox-anime.github.io"); mode = "managed" } | ConvertTo-Json
+$body = @{ name = "gomi-reuse"; domains = @("gomi.nano-toy-lab.com", "toybox-anime.github.io"); mode = "managed" } | ConvertTo-Json
 try {
   $res = Invoke-RestMethod -Method Post -Uri "https://api.cloudflare.com/client/v4/accounts/$Account/challenges/widgets" `
     -Headers @{ Authorization = "Bearer $tok" } -ContentType "application/json" -Body $body

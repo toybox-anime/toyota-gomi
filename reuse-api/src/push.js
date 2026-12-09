@@ -8,7 +8,7 @@ import { districtsOf } from "./city.js";
 const BATCH = 40;                 // 無料枠の外部リクエスト上限（50/回）に収める
 const MAX_SUBS_PER_IP_DAY = 30;
 const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^web\.push\.apple\.com$/, /\.notify\.windows\.com$/];
-const VAPID_SUB = "https://toybox-anime.github.io/toyota-gomi/";
+const VAPID_SUB = "https://gomi.nano-toy-lab.com/";
 
 export async function pushRoutes(req, env, url) {
   const p = url.pathname, m = req.method;
