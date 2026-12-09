@@ -1,5 +1,5 @@
 // Service Worker — オフライン対応（アプリシェルをキャッシュ）＋前日通知の表示
-const CACHE = "gomi-v13";
+const CACHE = "gomi-v14";
 const ASSETS = [
   "./",
   "./index.html",
