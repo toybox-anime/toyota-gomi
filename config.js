@@ -10,7 +10,7 @@ const CONFIG = {
   appName: "ごみ収集日ガイド",
   languages: ["ja", "en", "pt", "easy"],
   defaultLang: "ja",
-  dataUpdated: "2024年度版",     // データの版（毎年更新）
+  dataUpdated: "2026年度版（市のごみガイドブックと照合済み）",  // データの版（毎年更新。2026-12 に2026年6月版ガイドブックと全288自治区を照合）
   // ---- リユース掲示板（ゆずります）----
   cityId: "toyota",              // APIの city 識別子
   reuseApi: "https://gomi-reuse-api.reuse-api.workers.dev",   // Worker のURL。空なら「準備中」表示
