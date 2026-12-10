@@ -589,7 +589,7 @@ function render(){
   // 年末年始など、30日以内にいつもと違う日がある地区には、上に一言出す
   const soon=[]; for(let i=0;i<30;i++){ const dt=new Date(today); dt.setDate(dt.getDate()+i); if(cats.some(k=>changed(k,d.schedule[k],dt))) soon.push(dt); }
   $("#xBanner").hidden = !soon.length;
-  if(soon.length) $("#xBanner").innerHTML = `${ic("alert")}<div>${esc(T().xBanner)}<br><a href="${esc(CONFIG.officialUrl||"#")}" target="_blank" rel="noopener">${esc(T().xLink)} ↗</a></div>`;
+  if(soon.length) $("#xBanner").innerHTML = `${ic("alert")}<div>${esc(T().xBanner)}<br><a href="${esc(CONFIG.calendarUrl||CONFIG.officialUrl||"#")}" target="_blank" rel="noopener">${esc(T().xLink)} ↗</a></div>`;
 
   $("#todayCard").innerHTML = `<h2 class="hlabel">${T().nextDay}</h2>` + (h ? `
       <div class="hdate${(rel(h.i)||"").length>8?" long":""}">${rel(h.i) ? `${rel(h.i)}<span class="hmd num">${md(h.dt)}</span>` : `<span class="num">${md(h.dt)}</span>`}${h.ch?`<span class="xtag">${esc(T().xTag)}</span>`:""}</div>

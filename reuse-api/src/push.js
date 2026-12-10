@@ -84,11 +84,14 @@ export async function runPush(env, now = Date.now()) {
   const cache = new Map(), jwts = new Map();
   let sent = 0, failed = 0;
   await Promise.all(subs.map(async s => {
-    if (!cache.has(s.city)) {
-      const ex = ((await loadCity(env, s.city)).config.exceptions) || [];
-      cache.set(s.city, { ex, ds: new Map((await districtsOf(env, s.city)).map(d => [d.id, d])) });
-    }
-    const { ex, ds } = cache.get(s.city);
+    // 同じ市は1回だけ読む（並行して動くので、読み込み中の約束ごと覚える）。市が無くても止まらない
+    if (!cache.has(s.city)) cache.set(s.city, (async () => {
+      try {
+        const [c, ds] = await Promise.all([loadCity(env, s.city), districtsOf(env, s.city)]);
+        return { ex: c.config.exceptions || [], ds: new Map(ds.map(d => [d.id, d])) };
+      } catch { return { ex: [], ds: new Map() }; }
+    })());
+    const { ex, ds } = await cache.get(s.city);
     const d = ds.get(s.district);
     if (!d || !Object.entries(d.schedule).some(([k, sc]) => collectsEx(k, sc, dt, target, ex))) return;
     const r = await sendPing(env, s.endpoint, jwts);
@@ -119,7 +122,7 @@ function collectsOn(s, dt) {
 }
 
 // 年末年始などの変更（市の設定 exceptions）を反映
-function collectsEx(k, s, dt, key, ex) {
+export function collectsEx(k, s, dt, key, ex) {
   let on = collectsOn(s, dt);
   for (const e of ex) {
     if (!(e.cats || []).includes(k) || key < e.from || key > (e.to || e.from)) continue;

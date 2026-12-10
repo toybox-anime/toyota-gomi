@@ -11,6 +11,7 @@ UPDATE cities SET
       {"from":"2027-01-01","to":"2027-01-01","cats":["moyasu","shigen"],"off":true},
       {"from":"2026-12-30","to":"2026-12-30","cats":["shigen"],"moveFrom":"2027-01-01"}
     ]'),
+    '$.calendarUrl', 'https://www.city.toyota.aichi.jp/sumaikankyo/gomi/gomi/1073817/1024063.html',
     '$.sodaiUrl', 'https://www.city.toyota.aichi.jp/kurashi/gomi/gomi/1003800.html',
     '$.sodaiPhone', '0565-25-5353',
     '$.sodaiNote', 'LINE（豊田市公式アカウント「ごみ出し」）なら24時間申し込めます。電話は粗大ごみ受付センター（月〜金 9時〜17時、12/29〜1/3を除く）。収集希望日の1週間前までに。'),

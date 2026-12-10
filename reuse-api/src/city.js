@@ -13,6 +13,7 @@ const CONFIG_FIELDS = {
   logo: s => urlOrEmpty(s),
   officialUrl: s => urlOrEmpty(s),
   dictUrl: s => urlOrEmpty(s),
+  calendarUrl: s => urlOrEmpty(s),
   dataUpdated: s => text(s, 0, 20, "dataUpdated"),
   collectTime: s => { const v = String(s || ""); if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) bad("collectTime", "HH:MM"); return v; },
   sodaiUrl: s => urlOrEmpty(s),

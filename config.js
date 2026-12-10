@@ -7,6 +7,7 @@ const CONFIG = {
   logo: "🗑️",                  // ロゴ絵文字 or 画像URL
   officialUrl: "https://www.city.toyota.aichi.jp/kurashi/gomi/gomi/1041628.html",
   dictUrl: "https://www.gomisaku.jp/0382/",
+  calendarUrl: "https://www.city.toyota.aichi.jp/sumaikankyo/gomi/gomi/1073817/1024063.html",  // ごみカレンダー（年末年始の日程が載る）
   appName: "ごみ収集日ガイド",
   languages: ["ja", "en", "pt", "easy"],
   defaultLang: "ja",
