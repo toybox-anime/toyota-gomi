@@ -9,6 +9,7 @@
   // ローカル検証では ?reuseApi= を付けたときだけAPIを使う（本番のデータを汚さない）
   window.GOMI_API = ((LOCAL ? qs.get("reuseApi") : CONFIG.reuseApi) || "").replace(/\/$/, "");
   const BUNDLED = CONFIG.cityId;
+  const BUNDLED_EX = CONFIG.exceptions || [];
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
@@ -29,6 +30,8 @@
   const KEY = "pack:" + city;
   function apply(p) {
     Object.assign(CONFIG, p.config, { cityId: p.id });
+    // 年末年始などの変更：サーバーにあればそれ、無ければ同梱（同梱の市だけ）。ほかの市に豊田市の変更を持ち込まない
+    CONFIG.exceptions = Array.isArray(p.config.exceptions) ? p.config.exceptions : (p.id === BUNDLED ? BUNDLED_EX : []);
     for (const k of Object.keys(CATEGORIES)) delete CATEGORIES[k];
     Object.assign(CATEGORIES, p.categories);
     DISTRICTS.length = 0;

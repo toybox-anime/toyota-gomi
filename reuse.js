@@ -136,8 +136,8 @@
     let html = intro(true);
     if (READY) {
       html += `<div class="rfilters">
-        <select id="rArea"><option value="">${esc(t.allArea)}</option>${areas.map(a => `<option ${a === fArea ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
-        <select id="rCat"><option value="">${esc(t.allCat)}</option>${CATS.map(c => `<option value="${c}" ${c === fCat ? "selected" : ""}>${esc(t.cats[c])}</option>`).join("")}</select>
+        <select id="rArea" aria-label="${esc(t.fArea)}"><option value="">${esc(t.allArea)}</option>${areas.map(a => `<option ${a === fArea ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
+        <select id="rCat" aria-label="${esc(t.fCat)}"><option value="">${esc(t.allCat)}</option>${CATS.map(c => `<option value="${c}" ${c === fCat ? "selected" : ""}>${esc(t.cats[c])}</option>`).join("")}</select>
       </div><div id="rList" class="rlist"><div class="placenote">…</div></div>`;
     }
     root().innerHTML = html;

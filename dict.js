@@ -15,6 +15,10 @@ const DICT_EXTRA = {
 };
 
 const HAZARD = { ja:"有害・危険ごみ → 資源ステーションへ", en:"Hazardous → resource station", pt:"Perigoso → estação de recursos" };
+// 電池類（出典：豊田市 ごみカレンダー2026年度版・小型家電の処分方法）
+const BATTERY = { ja:"有害ごみ（資源の日）。電極をテープで絶縁。外せない電池は本体ごと。膨らんだ物はリサイクルステーションの職員へ手渡し",
+  en:"Hazardous (resource day). Tape the terminals. If the battery can't be removed, put out the whole device. Hand swollen ones to recycling-station staff",
+  pt:"Perigoso (dia de recursos). Isole os polos com fita. Se não sair, descarte o aparelho inteiro. Inchados: entregue ao funcionário da estação" };
 
 const DICT = [
   // --- 燃やすごみ ---
@@ -54,7 +58,9 @@ const DICT = [
   { ja:"ペットボトル", yomi:"ぺっとぼとる", en:"PET bottle", pt:"Garrafa PET", cat:"shigen", note:{ja:"フタ・ラベルはプラへ", en:"Cap/label go to plastic", pt:"Tampa/rótulo vão ao plástico"} },
 
   // --- 有害・危険ごみ（資源の日／資源ステーション） ---
-  { ja:"乾電池", yomi:"かんでんち", en:"Dry battery", pt:"Pilha", cat:"shigen", note:HAZARD },
+  { ja:"乾電池", yomi:"かんでんち", en:"Dry battery", pt:"Pilha", cat:"shigen", note:BATTERY },
+  { ja:"モバイルバッテリー・充電池", yomi:"もばいるばってりー", en:"Power bank / rechargeable battery", pt:"Bateria portátil / recarregável", cat:"shigen", note:BATTERY },
+  { ja:"充電式の小型家電（電池が外せない・30cm以下）", yomi:"じゅうでんしき", en:"Rechargeable small device (battery not removable)", pt:"Aparelho recarregável (bateria fixa)", cat:"shigen", note:BATTERY },
   { ja:"蛍光管・蛍光灯", yomi:"けいこうかん", en:"Fluorescent tube", pt:"Lâmpada fluorescente", cat:"shigen", note:HAZARD },
   { ja:"電球（白熱・LED）", yomi:"でんきゅう", en:"Light bulb", pt:"Lâmpada", cat:"shigen", note:HAZARD },
   { ja:"スプレー缶", yomi:"すぷれーかん", en:"Spray can", pt:"Lata de spray", cat:"shigen", note:{ja:"使い切る・穴は開けない→資源ステーション", en:"Empty it, don't puncture → resource station", pt:"Esvazie, não fure → estação"} },
@@ -74,6 +80,7 @@ const DICT = [
   { ja:"アルミホイル", yomi:"あるみほいる", en:"Aluminum foil", pt:"Papel alumínio", cat:"kinzoku" },
 
   // --- 埋めるごみ ---
+  { ja:"珪藻土バスマット・コースター", yomi:"けいそうど", en:"Diatomite bath mat / coaster", pt:"Tapete de diatomita", cat:"umeru", note:{ja:"水で濡らし、埋めるごみの袋に単体で入れる。アスベスト含有で回収中の製品は販売店へ", en:"Wet it and bag it alone as non-burnable. Recalled (asbestos) products go back to the store", pt:"Molhe e coloque sozinho no saco de não queimável. Produtos recolhidos: devolva à loja"} },
   { ja:"陶磁器・茶碗・皿", yomi:"とうじき", en:"Ceramics / dishes", pt:"Cerâmica / pratos", cat:"umeru" },
   { ja:"ガラスコップ", yomi:"がらすこっぷ", en:"Glass cup", pt:"Copo de vidro", cat:"umeru" },
   { ja:"板ガラス・割れたガラス", yomi:"いたがらす", en:"Sheet / broken glass", pt:"Vidro plano / quebrado", cat:"umeru", note:{ja:"紙で包み「キケン」と表示", en:"Wrap, label 'danger'", pt:"Embrulhe, marque 'perigo'"} },
@@ -115,7 +122,10 @@ const DICT = [
 const SYNONYMS = {
   "ペットボトル":["ペット","ボトル","pet","ぺっとぼとる"],
   "レジ袋":["ビニール袋","ビニールぶくろ","ふくろ","バッグ","bag"],
-  "乾電池":["電池","バッテリー","でんち","battery"],
+  "乾電池":["電池","でんち","battery"],
+  "モバイルバッテリー・充電池":["バッテリー","モバイルバッテリー","充電池","リチウムイオン","power bank"],
+  "充電式の小型家電（電池が外せない・30cm以下）":["充電式","ワイヤレスイヤホン","電動歯ブラシ","ハンディファン","シェーバー"],
+  "珪藻土バスマット・コースター":["珪藻土","けいそうど","バスマット"],
   "蛍光管・蛍光灯":["蛍光灯","蛍光管","けいこうとう","tube"],
   "電球（白熱・LED）":["電球","ライト","LED","でんきゅう","bulb"],
   "使い捨てライター":["チャッカマン","ライター","らいたー","lighter"],

@@ -60,7 +60,12 @@ $("#open").href=appUrl; $("#open").textContent=(LANG==="ja"?"くわしく ↗":"
 
 const WD=T.wd;
 const nthWeek=d=>Math.floor((d.getDate()-1)/7)+1;
-const on=(s,d)=>{if(!s)return false;const w=d.getDay();if(s.weekly)return s.weekly.includes(w);if(s.monthly)return s.monthly.day===w&&(s.monthly.weeks||[s.monthly.week]).includes(nthWeek(d));return false;};
+const base=(s,d)=>{if(!s)return false;const w=d.getDay();if(s.weekly)return s.weekly.includes(w);if(s.monthly)return s.monthly.day===w&&(s.monthly.weeks||[s.monthly.week]).includes(nthWeek(d));return false;};
+// 年末年始などの変更（CONFIG.exceptions）も反映
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+let curK=null;
+const on=(s,d)=>{let r=base(s,d);const key=ymd(d);for(const e of (CONFIG.exceptions||[])){if(!curK||!(e.cats||[]).includes(curK)||key<e.from||key>(e.to||e.from))continue;
+  if(e.off)r=false;else if(e.moveFrom){const [y,m,dd]=e.moveFrom.split("-").map(Number);r=r||base(s,new Date(y,m-1,dd));}}return r;};
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const catName=k=>{const c=CATEGORIES[k]||{};return esc((c.names&&c.names[LANG])||(T.cats||{})[k]||c.name||k);};
 function nextDate(s,f){const d=new Date(f);d.setHours(0,0,0,0);for(let i=0;i<62;i++){if(on(s,d))return{date:new Date(d),days:i};d.setDate(d.getDate()+1);}return null;}
@@ -85,11 +90,11 @@ function pick(){
 function render(d){
   const cats=Object.keys(CATEGORIES);
   const today=new Date();today.setHours(0,0,0,0);
-  const tds=cats.filter(k=>on(d.schedule[k],today));
+  const tds=cats.filter(k=>{curK=k;return on(d.schedule[k],today);});
   $("#today").innerHTML=`<div class="l">${T.today.toUpperCase()} ${today.getMonth()+1}/${today.getDate()}（${WD[today.getDay()]}）</div>`+
     `<div class="v">${tds.length?tds.map(k=>CATEGORIES[k].icon+catName(k)).join("、"):T.none}</div>`;
   // 近い順に上位を表示
-  const ups=cats.map(k=>({k,nx:nextDate(d.schedule[k],today)})).filter(x=>x.nx).sort((a,b)=>a.nx.days-b.nx.days);
+  const ups=cats.map(k=>{curK=k;return {k,nx:nextDate(d.schedule[k],today)};}).filter(x=>x.nx).sort((a,b)=>a.nx.days-b.nx.days);
   $("#list").innerHTML=ups.map(({k,nx})=>{
     const c=CATEGORIES[k];
     const lab=nx.days===0?T.today:nx.days===1?T.tomorrow:`${nx.date.getMonth()+1}/${nx.date.getDate()}（${WD[nx.date.getDay()]}）`;

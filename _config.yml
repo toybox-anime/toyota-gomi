@@ -3,3 +3,4 @@
 # reuse-api/ は Cloudflare Worker のソース（サイトからは Worker のURLを呼ぶので、Pages には要らない）
 exclude:
   - reuse-api
+  - docs
