@@ -3,7 +3,7 @@
 //   → 通知の暗号化が要らず、サーバーは「誰がどの地区か」以外の情報を持たない。
 // 送るのは翌日に収集がある人だけ。Cron（20:00〜20:29 JST、毎分）で40件ずつ送る。
 import { HttpError, bad, json, readJson, sha, clientIp, salt, cities, jstDay, HOUR } from "./util.js";
-import { districtsOf } from "./city.js";
+import { districtsOf, loadCity } from "./city.js";
 
 const BATCH = 40;                 // 無料枠の外部リクエスト上限（50/回）に収める
 const MAX_SUBS_PER_IP_DAY = 30;
@@ -84,9 +84,13 @@ export async function runPush(env, now = Date.now()) {
   const cache = new Map(), jwts = new Map();
   let sent = 0, failed = 0;
   await Promise.all(subs.map(async s => {
-    if (!cache.has(s.city)) cache.set(s.city, new Map((await districtsOf(env, s.city)).map(d => [d.id, d])));
-    const d = cache.get(s.city).get(s.district);
-    if (!d || !Object.values(d.schedule).some(sc => collectsOn(sc, dt))) return;
+    if (!cache.has(s.city)) {
+      const ex = ((await loadCity(env, s.city)).config.exceptions) || [];
+      cache.set(s.city, { ex, ds: new Map((await districtsOf(env, s.city)).map(d => [d.id, d])) });
+    }
+    const { ex, ds } = cache.get(s.city);
+    const d = ds.get(s.district);
+    if (!d || !Object.entries(d.schedule).some(([k, sc]) => collectsEx(k, sc, dt, target, ex))) return;
     const r = await sendPing(env, s.endpoint, jwts);
     if (r.ok) { sent++; return; }
     failed++;
@@ -112,6 +116,17 @@ function collectsOn(s, dt) {
   if (s.weekly) return s.weekly.includes(w);
   if (s.monthly) return s.monthly.day === w && (s.monthly.weeks || [s.monthly.week]).includes(nth);
   return false;
+}
+
+// 年末年始などの変更（市の設定 exceptions）を反映
+function collectsEx(k, s, dt, key, ex) {
+  let on = collectsOn(s, dt);
+  for (const e of ex) {
+    if (!(e.cats || []).includes(k) || key < e.from || key > (e.to || e.from)) continue;
+    if (e.off) on = false;
+    else if (e.moveFrom) on = on || collectsOn(s, new Date(e.moveFrom + "T00:00:00Z"));
+  }
+  return on;
 }
 
 async function sendPing(env, endpoint, jwts) {

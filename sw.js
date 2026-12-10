@@ -1,5 +1,5 @@
 // Service Worker — オフライン対応（アプリシェルをキャッシュ）＋前日通知の表示
-const CACHE = "gomi-v14";
+const CACHE = "gomi-v15";
 const ASSETS = [
   "./",
   "./index.html",
@@ -54,6 +54,17 @@ function collectsOn(s, d) {
   if (s.monthly) return s.monthly.day === w && (s.monthly.weeks || [s.monthly.week]).includes(nth);
   return false;
 }
+// 年末年始などの変更（index.html の collects と同じ考え方）
+function collectsEx(k, s, d, ex) {
+  const ymd = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+  let on = collectsOn(s, d); const key = ymd(d);
+  for (const e of ex) {
+    if (!(e.cats || []).includes(k) || key < e.from || key > (e.to || e.from)) continue;
+    if (e.off) on = false;
+    else if (e.moveFrom) { const [y, m, dd] = e.moveFrom.split("-").map(Number); on = on || collectsOn(s, new Date(y, m - 1, dd)); }
+  }
+  return on;
+}
 self.addEventListener("push", e => {
   e.waitUntil((async () => {
     let title = "ごみ収集日ガイド", body = "", url = "./";
@@ -63,7 +74,7 @@ self.addEventListener("push", e => {
       if (r) {
         const s = await r.json();
         const t = new Date(); t.setDate(t.getDate() + 1);
-        const ks = Object.keys(s.schedule || {}).filter(k => collectsOn(s.schedule[k], t));
+        const ks = Object.keys(s.schedule || {}).filter(k => collectsEx(k, s.schedule[k], t, s.exceptions || []));
         title = s.title || title; url = s.url || url;
         body = ks.length ? String(s.msg).replace("{c}", ks.map(k => s.cats[k] || k).join("・")) : (s.none || "");
       }

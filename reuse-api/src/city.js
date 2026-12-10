@@ -18,7 +18,22 @@ const CONFIG_FIELDS = {
   sodaiUrl: s => urlOrEmpty(s),
   sodaiPhone: s => { const v = String(s || "").trim(); if (v && !/^[0-9+\-() ]{6,20}$/.test(v)) bad("sodaiPhone"); return v; },
   sodaiNote: s => text(s, 0, 200, "sodaiNote"),
+  exceptions: v => validExceptions(v),
 };
+// 年末年始などの変更：{from,to,cats:[..],off:true} か {from,to,cats:[..],moveFrom:"日付"}
+function validExceptions(v) {
+  // 形だけでなく、実在する日付か（2026-13-01 や 2026-02-30 をはじく）
+  const D = { test: x => { if (!/^\d{4}-\d{2}-\d{2}$/.test(x)) return false; const t = new Date(x + "T00:00:00Z"); return !isNaN(t) && t.toISOString().slice(0, 10) === x; } };
+  if (!Array.isArray(v) || v.length > 100) bad("exceptions");
+  return v.map(e => {
+    if (!e || !D.test(e.from || "") || (e.to && !D.test(e.to)) || (e.to && e.to < e.from)) bad("exceptions", "from/to");
+    const cats = Array.isArray(e.cats) ? e.cats.filter(c => /^[a-z]{1,20}$/.test(c)).slice(0, 10) : [];
+    if (!cats.length) bad("exceptions", "cats");
+    if (e.off) return { from: e.from, to: e.to || e.from, cats, off: true };
+    if (D.test(e.moveFrom || "")) return { from: e.from, to: e.to || e.from, cats, moveFrom: e.moveFrom };
+    bad("exceptions", "off or moveFrom");
+  });
+}
 function color(s) { const v = String(s || ""); if (!/^#[0-9a-fA-F]{6}$/.test(v)) bad("color", "#rrggbb"); return v.toLowerCase(); }
 function urlOrEmpty(s) {
   const v = String(s || "").trim();
@@ -97,7 +112,7 @@ async function putConfig(req, env, id) {
   for (const [k, f] of Object.entries(CONFIG_FIELDS)) {
     if (b[k] === undefined) continue;
     const v = f(b[k]);
-    if (v !== c.config[k]) { changed[k] = [c.config[k] ?? "", v]; next[k] = v; }
+    if (JSON.stringify(v) !== JSON.stringify(c.config[k] ?? "")) { changed[k] = [c.config[k] ?? "", v]; next[k] = v; }
   }
   if (!Object.keys(changed).length) return json({ ok: true, version: c.version, changed: 0 });
   await env.DB.batch([

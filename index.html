@@ -67,10 +67,17 @@
     color:var(--text);font-weight:800;font-size:13px;line-height:1;display:grid;place-items:center;letter-spacing:.02em}
   .bigbtn .a1{font-size:10.5px;margin-right:1px}
   .bigbtn .a2{font-size:17px}
-  .bigbtn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+  .bigbtn[aria-pressed="true"]{background:var(--brand-fill,var(--brand));border-color:var(--brand-fill,var(--brand));color:var(--on-brand)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   .wrap{max-width:600px;margin:0 auto;padding:6px 16px 8px}
+  /* 小さいスマホ（幅360px未満）：ヘッダの言語切替を細くして、アプリ名と市名を1行に */
+  @media (max-width:359px){
+    .topbar .inner{gap:7px}
+    .lang select{max-width:92px;padding-right:8px}
+    .bigbtn{min-width:36px;padding:0 8px}
+    .brand-t .city{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  }
 
   /* ===== 文字を大きく（C案）：画面全体を拡大し、薄い文字を濃く、答えを文で添える ===== */
   html.big .wrap{zoom:1.2}
@@ -106,7 +113,7 @@
   .tile{display:flex;align-items:center;gap:14px;background:var(--c);color:var(--on,#fff);border-radius:16px;padding:15px 18px}
   .tile svg.i{width:30px;height:30px;stroke-width:1.9}
   .tile .tn{display:block;font-size:21px;font-weight:800;line-height:1.25}
-  .tile .tt{display:block;font-size:12.5px;font-weight:700;opacity:.92}
+  .tile .tt{display:block;font-size:12.5px;font-weight:700}
   .none{font-size:16px;color:var(--sub);font-weight:700;margin-top:10px}
   .done{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub);margin-top:12px}
   .done svg.i{width:16px;height:16px;color:var(--brand)}
@@ -144,7 +151,9 @@
   .mc.blank{background:none}
   .mc .mn{font-size:14px;font-weight:700;line-height:1}
   .mc.sun .mn{color:var(--sun)} .mc.sat .mn{color:var(--sat)}
-  .mc.past{opacity:.42}
+  /* 過ぎた日：文字は薄くしすぎない（読み上げ・弱視でも読める濃さ）。色の印だけ控えめに */
+  .mc.past .mn{color:var(--sub)}
+  .mc.past .mk{opacity:.45}
   .mc.today{box-shadow:inset 0 0 0 2px var(--brand)}
   .mc.sel{box-shadow:inset 0 0 0 2px var(--text)}
   .mk{display:flex;gap:2px;width:100%;padding:0 2px}
@@ -167,7 +176,7 @@
 
   /* ===== ボタン ===== */
   .calbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:13px 16px;border:none;
-    border-radius:var(--r-md);background:var(--brand);color:var(--on-brand);font-size:15px;font-weight:700;transition:transform .1s}
+    border-radius:var(--r-md);background:var(--brand-fill,var(--brand));color:var(--on-brand);font-size:15px;font-weight:700;transition:transform .1s}
   .calbtn:active{transform:scale(.98)}
   .calbtn.ghost{background:var(--card);color:var(--brand);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--brand) 45%,var(--card))}
   .calbtn svg.i{width:19px;height:19px}
@@ -184,6 +193,13 @@
   .rule{font-size:14px;line-height:1.8}.rule b{font-weight:800}
   .note{font-size:12px;color:var(--sub);line-height:1.7;margin-top:8px}
   footer{text-align:center;color:var(--sub);font-size:11.5px;margin:18px 0 4px;line-height:1.8}
+  footer a{display:inline-block;padding:8px 4px}
+  /* 年末年始など、いつもと違う日程 */
+  .xbanner{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,#e3a008 16%,var(--card));border:1px solid color-mix(in srgb,#e3a008 45%,var(--card));
+    border-radius:var(--r-md);padding:12px 14px;margin-bottom:12px;font-size:14px;line-height:1.7}
+  .xbanner svg.i{width:20px;height:20px;flex:none;margin-top:2px}
+  .xbanner a{color:var(--text);font-weight:700}
+  .xtag{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,#e3a008 22%,var(--card));color:var(--text);margin-left:4px;white-space:nowrap}
 
   /* ===== 分別ガイド・辞典・写真 ===== */
   .keyrule{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--brand) 10%,var(--card));
@@ -238,7 +254,7 @@
   .rts{min-height:66px;margin:4px 0 8px}
   .rsec{margin:18px 2px 10px}
   .rstat{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--sub);white-space:nowrap}
-  .rstat.s-approved{background:var(--brand);color:var(--on-brand)}
+  .rstat.s-approved{background:var(--brand-fill,var(--brand));color:var(--on-brand)}
   .rstat.s-pending{background:#fff3cd;color:#7a5a00}
   .rthread{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
   .rmsg{font-size:13.5px;line-height:1.6;padding:8px 11px;border-radius:var(--r-sm);background:var(--soft);margin:6px 0;word-break:break-word}
@@ -274,7 +290,7 @@
   .steps{list-style:none;padding:0;margin:4px 0 0}
   .steps li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.7}
   .steps li:last-child{border-bottom:none}
-  .steps .no{flex:none;width:26px;height:26px;border-radius:999px;display:grid;place-items:center;background:var(--brand);color:var(--on-brand);font-weight:800;font-size:13px;margin-top:1px}
+  .steps .no{flex:none;width:26px;height:26px;border-radius:999px;display:grid;place-items:center;background:var(--brand-fill,var(--brand));color:var(--on-brand);font-weight:800;font-size:13px;margin-top:1px}
   .steps .rbtns{margin-top:8px}
   .steps a.calbtn,.steps a.rghost{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
   .welcome{border:1.5px solid color-mix(in srgb,var(--brand) 45%,var(--card))}
@@ -311,6 +327,7 @@
       </div>
 
       <section class="card welcome" id="welcome" hidden></section>
+      <div class="xbanner" id="xBanner" role="note" hidden></div>
       <section class="hero" id="todayCard" aria-live="polite"></section>
       <section class="card">
         <div class="chead"><h2 id="hWeek"></h2>
@@ -374,6 +391,20 @@ function textOn(hex){
   const L=.2126*ch[0]+.7152*ch[1]+.0722*ch[2];
   return 1.05/(L+.05) >= 3 ? "#ffffff" : "#1a1d1b";
 }
+// 色どうしの見やすさ（WCAG のコントラスト比）。市の色がどんな色でも、文字が読める濃さに寄せる
+const lumOf = hex => { const n=parseInt(hex.replace("#",""),16);
+  return [n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);}).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0); };
+const ratio = (a,b) => { const x=lumOf(a), y=lumOf(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+function mixHex(a,b,t){ const p=h=>{const n=parseInt(h.replace("#",""),16);return [n>>16&255,n>>8&255,n&255];};
+  const A=p(a),B=p(b); return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join(""); }
+// fg に対して ratio 以上になるまで、bg を黒（または白）に少しずつ寄せる
+function ensureContrast(bg, fg, want=4.5, toward){
+  toward = toward || (lumOf(fg) > .5 ? "#000000" : "#ffffff");
+  let c=bg; for(let t=0;t<=1.0001 && ratio(c,fg)<want;t+=.04) c=mixHex(bg,toward,t);
+  return c;
+}
+// 区分の大きなタイル：白い文字なら少し濃く、濃い文字なら少し明るくして、小さな字（朝8:30まで）も読めるようにする
+const tileBg = hex => ensureContrast(hex, textOn(hex), 4.5);
 
 // ===== 匿名の利用集計（効果ダッシュボード用）=====
 // 送るのは「種類とキー」だけ。Do Not Track / GPC が有効なら送らない。
@@ -399,9 +430,14 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 // ブランド適用（市データが更新されたときも呼ぶ）
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function applyBrand(){
-  document.documentElement.style.setProperty("--brand", CONFIG.brandColor);
+  const b=CONFIG.brandColor||"#2f9e6e";
+  // 文字・線に使う色（明るい画面は白地、暗い画面は濃い地で 4.5 以上）と、白い文字をのせる塗りの色
+  const css=`:root{--brand:${ensureContrast(b,"#ffffff",5.2,"#000000")};--brand-fill:${ensureContrast(b,"#ffffff",4.5,"#000000")}}
+    @media (prefers-color-scheme: dark){:root{--brand:${ensureContrast(b,"#171d1a",4.5,"#ffffff")}}}`;
+  let st=document.getElementById("brandVars"); if(!st){ st=document.createElement("style"); st.id="brandVars"; document.head.appendChild(st); }
+  st.textContent=css;
   document.documentElement.style.setProperty("--brand-d", CONFIG.brandColorDark);
-  document.documentElement.style.setProperty("--on-brand", textOn(CONFIG.brandColor));
+  document.documentElement.style.setProperty("--on-brand", "#ffffff");
   // ロゴ：https の画像URLなら画像、それ以外は線画アイコン（絵文字は機種で絵が変わるため使わない）
   if (/^https:\/\//i.test(CONFIG.logo||"")) $("#logo").innerHTML = `<img src="${esc(CONFIG.logo)}" alt="">`;
   else $("#logo").innerHTML = ic("leaf");
@@ -436,8 +472,25 @@ function collectsOn(s,d){ if(!s)return false; const w=d.getDay();
   if(s.weekly) return s.weekly.includes(w);
   if(s.monthly) return s.monthly.day===w && weeksOf(s).includes(nthWeek(d));
   return false; }
-function nextDate(s,from){ const d=new Date(from); d.setHours(0,0,0,0);
-  for(let i=0;i<62;i++){ if(collectsOn(s,d)) return {date:new Date(d),days:i}; d.setDate(d.getDate()+1);} return null; }
+// ===== 年末年始などの変更（市の設定 CONFIG.exceptions）=====
+//   {from,to,cats,off:true}       … その期間は、その区分を集めない
+//   {from,to,cats,moveFrom:"日付"} … moveFrom の日に集めるはずだった地区は、この日に集める（振替）
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const ymdDate = s => { const [y,m,dd]=s.split("-").map(Number); return new Date(y,m-1,dd); };
+function collects(k,s,d){
+  let on = collectsOn(s,d);
+  const key=ymd(d);
+  for(const e of (CONFIG.exceptions||[])){
+    if(!(e.cats||[]).includes(k) || key<e.from || key>(e.to||e.from)) continue;
+    if(e.off) on=false;
+    else if(e.moveFrom) on = on || collectsOn(s, ymdDate(e.moveFrom));
+  }
+  return on;
+}
+// いつもの日程と違う日か（「年末年始の日程」の印を付ける）
+const changed = (k,s,d) => !!s && collects(k,s,d) !== collectsOn(s,d);
+function nextDate(s,from,k){ const d=new Date(from); d.setHours(0,0,0,0);
+  for(let i=0;i<62;i++){ if(k?collects(k,s,d):collectsOn(s,d)) return {date:new Date(d),days:i}; d.setDate(d.getDate()+1);} return null; }
 function fmtWhen(s){
   // 日付を計算できない予定は、市の公式の文言をそのまま出す
   const note = s.text ? esc(s.text) : "";
@@ -507,7 +560,7 @@ function applyLang(){
 
 function tileHTML(k){
   const c=CATEGORIES[k];
-  return `<div class="tile" style="--c:${c.color};--on:${textOn(c.color)}">${ic(c.icon)}<span><span class="tn">${esc(catName(k))}</span><span class="tt">${tt(T().timeShort)}</span></span></div>`;
+  return `<div class="tile" style="--c:${tileBg(c.color)};--on:${textOn(c.color)}">${ic(c.icon)}<span><span class="tn">${esc(catName(k))}</span><span class="tt">${tt(T().timeShort)}</span></span></div>`;
 }
 const chipHTML = k => `<span class="chip" style="--c:${CATEGORIES[k].color}">${ic(CATEGORIES[k].icon)}${esc(catName(k))}</span>`;
 
@@ -525,15 +578,21 @@ function render(){
   const ups=[];
   for(let i=0;i<62;i++){
     const dt=new Date(today); dt.setDate(dt.getDate()+i);
-    const ks=cats.filter(k=>collectsOn(d.schedule[k],dt));
-    if(ks.length) ups.push({dt,i,ks});
+    const ks=cats.filter(k=>collects(k,d.schedule[k],dt));
+    const ch=cats.some(k=>changed(k,d.schedule[k],dt));
+    if(ks.length) ups.push({dt,i,ks,ch});
   }
   const done = (ups[0] && ups[0].i===0 && pastCollect(now)) ? ups.shift() : null;
   const rel = i => i===0?T().today : i===1?T().tomorrow : i===2?T().dayAfter : "";
 
   const h=ups[0];
-  $("#todayCard").innerHTML = `<div class="hlabel">${T().nextDay}</div>` + (h ? `
-      <div class="hdate${(rel(h.i)||"").length>8?" long":""}">${rel(h.i) ? `${rel(h.i)}<span class="hmd num">${md(h.dt)}</span>` : `<span class="num">${md(h.dt)}</span>`}</div>
+  // 年末年始など、30日以内にいつもと違う日がある地区には、上に一言出す
+  const soon=[]; for(let i=0;i<30;i++){ const dt=new Date(today); dt.setDate(dt.getDate()+i); if(cats.some(k=>changed(k,d.schedule[k],dt))) soon.push(dt); }
+  $("#xBanner").hidden = !soon.length;
+  if(soon.length) $("#xBanner").innerHTML = `${ic("alert")}<div>${esc(T().xBanner)}<br><a href="${esc(CONFIG.officialUrl||"#")}" target="_blank" rel="noopener">${esc(T().xLink)} ↗</a></div>`;
+
+  $("#todayCard").innerHTML = `<h2 class="hlabel">${T().nextDay}</h2>` + (h ? `
+      <div class="hdate${(rel(h.i)||"").length>8?" long":""}">${rel(h.i) ? `${rel(h.i)}<span class="hmd num">${md(h.dt)}</span>` : `<span class="num">${md(h.dt)}</span>`}${h.ch?`<span class="xtag">${esc(T().xTag)}</span>`:""}</div>
       ${h.i>2 ? `<div class="hsub">${T().inDays.replace("{n}",h.i)}</div>` : ""}
       <div class="tiles">${h.ks.map(tileHTML).join("")}</div>` : `<div class="none">${T().noneShort}</div>`) +
     (done ? `<div class="done">${ic("check")}${tt(T().todayDone).replace("{c}", done.ks.map(cn).join("・"))}</div>` : "") +
@@ -543,7 +602,7 @@ function render(){
   // そのあと（次の5回）
   $("#upcoming").innerHTML = ups.slice(1,6).map(u=>{
     const dow=u.dt.getDay();
-    return `<div class="up"><div class="ud${dow===0?" sun":dow===6?" sat":""}"><b class="num">${md(u.dt)}</b><span>${rel(u.i)||T().inDays.replace("{n}",u.i)}</span></div>
+    return `<div class="up"><div class="ud${dow===0?" sun":dow===6?" sat":""}"><b class="num">${md(u.dt)}</b><span>${rel(u.i)||T().inDays.replace("{n}",u.i)}</span>${u.ch?`<span class="xtag">${esc(T().xTag)}</span>`:""}</div>
       <div class="uc">${u.ks.map(chipHTML).join("")}</div></div>`;
   }).join("");
 
@@ -552,7 +611,7 @@ function render(){
   // 区分ごとの一覧
   $("#schedule").innerHTML = cats.map(k=>{
     const s=d.schedule[k]; if(!s) return ""; const c=CATEGORIES[k];
-    const nx=nextDate(s,today);
+    const nx=nextDate(s,today,k);
     const nxt = nx ? (nx.days===0?T().today:nx.days===1?T().tomorrow:`${T().next} ${md(nx.date)}`) : "";
     return `<div class="row">
       <span class="ctile" style="--c:${c.color};--on:${textOn(c.color)}">${ic(c.icon)}</span>
@@ -611,7 +670,7 @@ function renderMonth(){
   for(let i=0;i<first.getDay();i++) cells += `<span class="mc blank"></span>`;
   for(let n=1;n<=days;n++){
     const dt = new Date(y, m, n), dow = dt.getDay();
-    const ks = cats.filter(k => collectsOn(d.schedule[k], dt));
+    const ks = cats.filter(k => collects(k, d.schedule[k], dt));
     const cls = (dt < base ? " past" : "") + (+dt === +base ? " today" : "") + (dow===0?" sun":dow===6?" sat":"") + (monthSel===n ? " sel" : "");
     cells += `<button class="mc${cls}" data-n="${n}" aria-label="${md(dt)} ${ks.map(cn).join("・") || T().noneShort}">
       <span class="mn num">${n}</span>
@@ -621,7 +680,7 @@ function renderMonth(){
   const sd = monthSel ? new Date(y, m, monthSel) : (monthOffset === 0 ? base : null);
   let det = "";
   if(sd){
-    const ks = cats.filter(k => collectsOn(d.schedule[k], sd));
+    const ks = cats.filter(k => collects(k, d.schedule[k], sd));
     det = `<b class="num">${md(sd)}</b>${ks.length ? ks.map(chipHTML).join("") : `<span style="color:var(--sub)">${T().noneShort}</span>`}`;
   }
   $("#month").innerHTML = `
@@ -647,6 +706,13 @@ document.querySelectorAll("[data-sv]").forEach(b => b.onclick = () => setView(b.
 const BYDAY = ["SU","MO","TU","WE","TH","FR","SA"];
 const pad = n => String(n).padStart(2, "0");
 const dstamp = dt => `${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}`;
+// 年末年始などの変更を .ics に反映（除く日 EXDATE・足す日 RDATE）
+function icsExtra(k, s, from){
+  const ex=[], add=[], d=new Date(from); d.setHours(0,0,0,0);
+  for(let i=0;i<400;i++){ const a=collectsOn(s,d), b=collects(k,s,d);
+    if(a&&!b) ex.push(`${dstamp(d)}T070000`); if(!a&&b) add.push(`${dstamp(d)}T070000`); d.setDate(d.getDate()+1); }
+  return [...(ex.length?[`EXDATE:${ex.join(",")}`]:[]), ...(add.length?[`RDATE:${add.join(",")}`]:[])];
+}
 function nextOf(s, from){ const d=new Date(from); d.setHours(0,0,0,0);
   for(let i=0;i<62;i++){ if(collectsOn(s,d)) return new Date(d); d.setDate(d.getDate()+1);} return null; }
 
@@ -668,6 +734,7 @@ function buildICS(d){
       `DTSTART:${dt}`,
       `DTEND:${dstamp(start)}T073000`,
       `RRULE:${rrule}`,
+      ...icsExtra(k, s, today),
       `DESCRIPTION:${tt(I18N[LANG].timeTxt)}（${d.area} ${d.name}）`,
       "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${name}`,"TRIGGER:-PT11H",  // 07:00-11h=前日20:00
       "END:VALARM","END:VEVENT"
@@ -936,7 +1003,7 @@ function syncPush(d){
 function saveNotifySettings(d){
   if(!("caches" in window) || !d) return;
   const cats={}; Object.keys(d.schedule).forEach(k=>{ cats[k]=catName(k); });
-  const data={ title:`${CONFIG.cityShort} ${d.name}`, schedule:d.schedule, cats,
+  const data={ title:`${CONFIG.cityShort} ${d.name}`, schedule:d.schedule, cats, exceptions:CONFIG.exceptions||[],
     msg:tt(T().pushMsg), none:T().pushNone, url:location.pathname+"?city="+encodeURIComponent(CONFIG.cityId) };
   caches.open("gomi-settings").then(c=>c.put("./__notify", new Response(JSON.stringify(data),{headers:{"Content-Type":"application/json"}}))).catch(()=>{});
 }
