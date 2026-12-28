@@ -520,7 +520,8 @@ function buildOptions(q){
       g.appendChild(o); shown++; if(!first)first=d.id; });
     sel.appendChild(g);
   });
-  $("#count").textContent = q ? fmt(T().hit, shown) : fmt(T().all, DISTRICTS.length);
+  // 絞り込み中は件数、ふだんは「すべての地区に対応」（自治区の正式な数と収集日一覧の行数が違うため、数は出さない）
+  $("#count").textContent = q ? fmt(T().hit, shown) : T().all;
   return first;
 }
 
@@ -626,7 +627,7 @@ function render(){
     `<b>${T().ruleTime}：</b>${tt(T().timeTxt)}<br><b>${T().rulePlace}：</b>${T().placeTxt}`;
 
   $("#footer").innerHTML =
-    `${CONFIG.cityShort}公式データ（${CONFIG.dataUpdated}・全${DISTRICTS.length}自治区）`+
+    `${CONFIG.cityShort}公式データ（${CONFIG.dataUpdated}・市の収集日一覧のすべての地区に対応）`+
     `<br><a href="${CONFIG.officialUrl}" target="_blank" rel="noopener">${CONFIG.cityShort} 公式ごみ情報 ↗</a>`+
     (EV_OFF ? "" : `<br><span style="font-size:11px">${T().privacy}</span>`);
 
