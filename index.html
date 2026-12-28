@@ -327,6 +327,7 @@
       </div>
 
       <section class="card welcome" id="welcome" hidden></section>
+      <div class="xbanner" id="moveBanner" role="note" hidden></div>
       <div class="xbanner" id="xBanner" role="note" hidden></div>
       <section class="hero" id="todayCard" aria-live="polite"></section>
       <section class="card">
@@ -450,7 +451,7 @@ const noEmo = s => String(s||"").replace(/^(?:\p{Extended_Pictographic}\uFE0F?\s
 // 言語切替（右上）
 const langSel = $("#langSel");
 CONFIG.languages.forEach(l=>{ const o=document.createElement("option"); o.value=l; o.textContent=I18N[l].label; langSel.appendChild(o); });
-langSel.onchange = () => { LANG=langSel.value; localStorage.setItem("lang",LANG); applyLang(); render(); };
+langSel.onchange = () => { LANG=langSel.value; localStorage.setItem("lang",LANG); applyLang(); render(); if(typeof renderMoveNotice==="function") renderMoveNotice(); };
 
 const WD = () => T().wd;
 // 区分名：市データの多言語名 → 共通辞書 → 日本語名
@@ -1044,8 +1045,17 @@ render();
 // 初回は地区選びから
 if(firstRun){ $("#dHint").hidden=false; setPanel(true); }
 
+// アドレスを元に戻す前のお知らせ（gomi.nano-toy-lab.com で開いている人だけに出す）
+function renderMoveNotice(){
+  const b=$("#moveBanner"); if(!b) return;
+  if(location.hostname!=="gomi.nano-toy-lab.com"){ b.hidden=true; return; }
+  b.hidden=false;
+  b.innerHTML=`${ic("alert")}<div>${esc(T().moveNotice)}<br><b>toybox-anime.github.io/toyota-gomi/</b></div>`;
+}
+renderMoveNotice();
+
 // 管理画面で直した収集日などを取りにいく（新しい版があれば描き直す）
-window.onCityUpdate = () => { applyBrand(); applyLang(); render(); };
+window.onCityUpdate = () => { applyBrand(); applyLang(); render(); renderMoveNotice(); };
 if (typeof refreshCity === "function") refreshCity();
 
 // 利用者数の目安：1端末1日1回だけ「開いた」を数える（地区は選んだ人だけ）
