@@ -117,8 +117,8 @@ IP_SALT=dev-salt
 
 - API: `https://gomi-reuse-api.reuse-api.workers.dev`
 - D1: `gomi-reuse`（APAC）／ KV: `IMAGES`（写真。R2はカード登録が要るため不採用）
-- Turnstile: ウィジェット `gomi-reuse`（ホスト名 `gomi.nano-toy-lab.com` と `toybox-anime.github.io`）
-- アプリの公開アドレス: `https://gomi.nano-toy-lab.com/`（GitHub Pages の独自ドメイン。前の `toybox-anime.github.io/toyota-gomi/` は GitHub が自動で転送する）
+- Turnstile: ウィジェット `gomi-reuse`（ホスト名 `toybox-anime.github.io`。`gomi.nano-toy-lab.com` は 2026-12 に使うのをやめた）
+- アプリの公開アドレス: `https://toybox-anime.github.io/toyota-gomi/`（2026-12-10〜12-28 は `gomi.nano-toy-lab.com` を使っていたが、元に戻した。消したアドレスからの転送は無い）
 
 ### 作り直す・別の市に立てるとき
 

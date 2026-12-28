@@ -1,6 +1,8 @@
-# 管理画面・集計・埋め込み用・試作はページ側の noindex で検索に出さない
-# （ここで Disallow すると noindex が読まれないので、ブロックはしない）
+# 注意：GitHub Pages のプロジェクトサイト（/toyota-gomi/ の下）では、このファイルは検索エンジンに読まれない
+# （robots.txt はアドレスの一番上 toybox-anime.github.io/robots.txt だけが読まれる）。
+# サイトマップは Search Console から https://toybox-anime.github.io/toyota-gomi/sitemap.xml を送る。
+# 管理画面・集計・埋め込み用・試作は、ページ側の noindex で検索に出さない。
 User-agent: *
 Allow: /
 
-Sitemap: https://gomi.nano-toy-lab.com/sitemap.xml
+Sitemap: https://toybox-anime.github.io/toyota-gomi/sitemap.xml

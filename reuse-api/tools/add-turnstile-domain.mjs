@@ -1,5 +1,5 @@
 // ゆずりますのロボット確認（Turnstile）で使えるアドレスを足す。
-//   node tools/add-turnstile-domain.mjs gomi.nano-toy-lab.com
+//   node tools/add-turnstile-domain.mjs toybox-anime.github.io
 // 先に npx wrangler login が要る（そのログインの鍵を使う）。
 // 返ってくるウィジェットの情報には秘密の値が入っているので、画面には「足したアドレス」だけ出す。
 import fs from "node:fs";
@@ -8,7 +8,7 @@ import path from "node:path";
 
 const SITEKEY = "0x4AAAAAAExf5RIFYt4U9_Bn";
 const host = String(process.argv[2] || "").trim().toLowerCase();
-if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host)) { console.error("使い方: node tools/add-turnstile-domain.mjs gomi.nano-toy-lab.com"); process.exit(1); }
+if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host)) { console.error("使い方: node tools/add-turnstile-domain.mjs toybox-anime.github.io"); process.exit(1); }
 
 const cfgDirs = [
   process.env.APPDATA && path.join(process.env.APPDATA, "xdg.config", ".wrangler", "config", "default.toml"),
